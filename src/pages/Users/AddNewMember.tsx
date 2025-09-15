@@ -5,6 +5,7 @@ import Radio from "../../components/form/input/Radio";
 import Label from "../../components/form/Label";
 import Select from "../../components/form/Select";
 import Checkbox from "../../components/form/input/Checkbox";
+import Button from "../../components/ui/button/Button";
 
 const options = [
     { value: "marketing", label: "Marketing" },
@@ -20,24 +21,26 @@ export default function AddNewMember() {
     };
 
     return (
-        <div className="container mx-auto rounded-lg border bg-white">
+        <div className="container mx-auto rounded-lg border border-white dark:border-gray-700 bg-white z-1 dark:bg-gray-900">
             <div className="p-4">
-                <h1 className="text-xl font-semibold mb-4">Add New Member</h1>
+                <h1 className="text-xl font-semibold mb-4  text-gray-700 dark:text-gray-400">Add New Member</h1>
 
                 <div className="mx-5">
 
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 mt-5">
                         <div className="sm:col-span-1">
-                            <Label htmlFor="fname">First Name</Label>
+                            <Label htmlFor="fname">First Name <span className="text-error-500">*</span></Label>
                             <Input
                                 type="text"
                                 id="fname"
                                 name="fname"
+                                error={true}
+                                hint="Invalid first name"
                                 placeholder="Enter your first name"
                             />
                         </div>
                         <div className="sm:col-span-1">
-                            <Label htmlFor="fname">Last Name</Label>
+                            <Label htmlFor="fname">Last Name <span className="text-error-500">*</span></Label>
                             <Input
                                 type="text"
                                 id="lname"
@@ -90,7 +93,7 @@ export default function AddNewMember() {
 
                         <div className="sm:col-span-1">
                             <Label>
-                                Occupation
+                                Occupation <span className="text-error-500">*</span>
                             </Label>
                             <Input
                                 type="text"
@@ -102,7 +105,7 @@ export default function AddNewMember() {
                     </div>
 
                     <div className="mt-5">
-                        <Label htmlFor="email">Email</Label>
+                        <Label htmlFor="email">Email <span className="text-error-500">*</span></Label>
                         <Input
                             type="text"
                             id="email"
@@ -111,7 +114,7 @@ export default function AddNewMember() {
                         />
                     </div>
                     <div className="mt-5">
-                        <Label htmlFor="address">Address</Label>
+                        <Label htmlFor="address">Address <span className="text-error-500">*</span></Label>
                         <Input
                             type="text"
                             id="address"
@@ -121,7 +124,7 @@ export default function AddNewMember() {
                     </div>
 
                     <div className="mt-5">
-                        <Label>Select Membership</Label>
+                        <Label>Select Membership <span className="text-error-500">*</span></Label>
                         <Select
                             options={options}
                             placeholder="Select Option"
@@ -131,7 +134,7 @@ export default function AddNewMember() {
                     </div>
 
                     <div className="mt-5">
-                        <Label>Select Gender</Label>
+                        <Label>Select Gender <span className="text-error-500">*</span></Label>
 
                         <div className="flex flex-wrap items-center gap-8 ms-3 mt-3">
                             <Radio
@@ -154,7 +157,7 @@ export default function AddNewMember() {
                     </div>
 
                     <div className="mt-5">
-                        <Label>Coaching Advice</Label>
+                        <Label>Coaching Advice <span className="text-error-500">*</span></Label>
 
                         <div className="flex flex-wrap items-center gap-8 ms-3 mt-3">
                             <Radio
@@ -178,7 +181,7 @@ export default function AddNewMember() {
                     </div>
 
                     <div className="mt-5">
-                        <Label>Terms and Conditions</Label>
+                        <Label>Terms and Conditions <span className="text-error-500">*</span></Label>
                         <div className="flex items-center gap-3 ms-3 mt-3">
                             <Checkbox checked={true} onChange={() => { }} />
                             <span className="block text-sm font-medium text-gray-700 dark:text-gray-400">
@@ -187,6 +190,9 @@ export default function AddNewMember() {
                         </div>
                     </div>
 
+                    <div className="mt-7">
+                        <Button size="sm" variant="primary" className="px-6 text-[15px] font-medium"> Register </Button>
+                    </div>
 
                 </div>
             </div>

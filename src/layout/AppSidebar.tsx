@@ -329,7 +329,8 @@ const AppSidebar: React.FC = () => {
               >
                 {isExpanded || isHovered || isMobileOpen ? (
                   <>
-                    <hr className="w-100 mb-2 border-1 rounded-lg" />
+                    <hr className="w-full mb-2 border border-gray-700 rounded-lg dark:border-gray-400" />
+
                   </>
                 ) : (
                   <HorizontaLDots className="size-6" />
