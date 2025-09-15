@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { FiPlus } from "react-icons/fi";
 import { Link, useLocation } from "react-router";
-
 import { useSidebar } from "../context/SidebarContext";
 import {
   BoxCubeIcon,
-  CalenderIcon,
   ChevronDownIcon,
   GridIcon,
   HorizontaLDots,
@@ -13,7 +12,7 @@ import {
   PieChartIcon,
   PlugInIcon,
   TableIcon,
-  UserCircleIcon,
+  UserCircleIcon
 } from "../icons";
 
 type NavItem = {
@@ -30,9 +29,9 @@ const navItems: NavItem[] = [
     subItems: [{ name: "Ecommerce", path: "/", pro: false }],
   },
   {
-    icon: <CalenderIcon />,
+    icon: <FiPlus />,
     name: "Add New Member",
-    path: "/calendar",
+    path: "/add-new-member",
   },
   {
     icon: <UserCircleIcon />,
